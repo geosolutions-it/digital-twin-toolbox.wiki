@@ -7,4 +7,4 @@ This project is still a work in progress and this application **is not** product
 
 ## Content
 
-- [Workflows and dependencies](./Workflows_and_dependencies)
+- [Workflows and dependencies](./Workflows-and-dependencies)

@@ -12,6 +12,12 @@ cd ./digital-twin-toolbox
 
 Copy the `.env.sample` and rename it to `.env`, this file include the default variable to initialize the application
 
+Start the application with
+
+```bash
+docker compose up
+```
+
 ## Environment variables
 
 name | description | default
@@ -22,9 +28,3 @@ POSTGRES_USER | postgres user | postgres
 POSTGRES_PASSWORD | postgres password | postgres
 POSTGRES_DB | postgres database | postgres
 POSTGRES_HOST_AUTH_METHOD | trust method is needed to work with `pg2b3dm` library | trust
-
-Start the application with
-
-```bash
-docker-compose up
-```

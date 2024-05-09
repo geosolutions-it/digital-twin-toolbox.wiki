@@ -18,6 +18,8 @@ Start the application with
 docker compose up
 ```
 
+After the docker containers are running is possible to access the client at: [http://locahost:3000](http://locahost:3000)
+
 ## Environment variables
 
 name | description | default

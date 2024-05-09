@@ -1,5 +1,3 @@
-## Workflows and dependencies
-
 Due to the different nature of the input data there is need of specific workflows and tools, here a list of main libraries used inside this application:
 
 - [pg2b3dm](https://github.com/Geodan/pg2b3dm) Conversion of polyhedron geometries to 3DTiles

@@ -3,5 +3,4 @@
 2. [Setup](Setup)
 3. [Adding data](Adding-data)
 4. [Processing data](Processing-data)
-5. [Processing data](Processing-data)
-6. [Workflows and dependencies](Workflows-and-dependencies)
+5. [Workflows and dependencies](Workflows-and-dependencies)

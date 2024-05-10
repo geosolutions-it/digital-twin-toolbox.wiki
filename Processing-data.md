@@ -119,3 +119,8 @@ The mesh processing initializes when a .ply file is selected, the interactive fo
     - `Update tileset.json` action to update the tileset.json based on the above properties
 
     ![Output from tiling process](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/mesh-tiling.png)
+
+## Generated tileset
+All the generated tileset are located in the `static/tilesets` folder of this repository and they can be previewed at the following link:
+
+`http://locahost:3000/preview/?{name-of-the-tileset}`

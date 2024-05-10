@@ -1,3 +1,4 @@
+## Basics
 Navigate in a directory and clone the repository
 
 ```bash

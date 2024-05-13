@@ -1,8 +1,7 @@
 ## Basics
 The goal of this page is to instruct the users on how run the toolbox locally in order to process raw data and generate 3D Tiles dataset.
 
-In order to move 
-Navigate in a directory and clone the repository
+In order to move on, please clone the repository
 
 ```bash
 git clone https://github.com/geosolutions-it/digital-twin-toolbox

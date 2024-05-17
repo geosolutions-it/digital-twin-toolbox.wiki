@@ -1,3 +1,8 @@
+## Prerequisites
+
+A Docker instance installed on the selected working machine is needed in order to install and run this toolbox.
+From the official documentation Docker is described as _an open platform for developing, shipping and running applications_ and it is possible to find documentaion on how setup Docker Engine at this [link](https://docs.docker.com/engine/install/).
+
 ## Basics
 The goal of this page is to instruct the users on how run the toolbox locally in order to process raw data and generate 3D Tiles dataset.
 
@@ -25,11 +30,10 @@ After the docker containers are running is possible to access the client at: [ht
 
 ## Environment variables
 
+The toolbox application allows to customize some enviroment variables by editing the `.env` file.
+Here below a list of aviable variables with description: 
+
 name | description | default
 --- | --- | ---
 DEVELOPMENT | if `true` enable the watch listener to rebuild the client and server on file changes | false
-NGINX_PORT | the webapp port | 3000
-POSTGRES_USER | postgres user | postgres
-POSTGRES_PASSWORD | postgres password | postgres
-POSTGRES_DB | postgres database | postgres
-POSTGRES_HOST_AUTH_METHOD | trust method is needed to work with `pg2b3dm` library | trust
+NGINX_PORT | editing this value changes the webapp url port | 3000

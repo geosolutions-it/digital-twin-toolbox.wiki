@@ -1,4 +1,4 @@
-This tutorial shows how to process a LAS file by shifting the vertical datum and colorizing the point with RGB data of an orthophoto image.
+This tutorial shows how to process a point cloud in a LAS format by shifting the vertical datum and colorizing the point cloud using RGB data of an orthophoto image.
 
 ## Prerequisites
 
@@ -6,13 +6,13 @@ The digital twin toolbox must be up and running at http://localhost:3000 (see ["
 
 Download the sample data folder from this _link_, unzip the folder and add the files inside the `static/data/` directory (see ["Adding data"](Adding-data) section for more info).
 
-The data folder contains a sample of the Washingthon D.C. city downloaded from the open portal [opendata.dc.gov](https://opendata.dc.gov/search).
+The data folder contains a sample of the Washingthon D.C. city downloaded by the open portal [opendata.dc.gov](https://opendata.dc.gov/search).
 
 ## Objective
 
-Create a new point cloud file in .las format named `1916_processed.las` given as input data the `1916.las` and `1916.tif`. The new file will be colorized with the RGB value from the `1916.tif` ortophoto image.
+Create a new point cloud file in .las format named `1916_processed.las` given as input data the `1916.las` and `1916.tif`. The new file will be colorized with the RGB values from the `1916.tif` ortophoto image.
 
-Below the workflow graph highlighting steps and tools:
+The workflow graph is presented below, highlighting steps and tools:
 
 ```mermaid
 graph LR;

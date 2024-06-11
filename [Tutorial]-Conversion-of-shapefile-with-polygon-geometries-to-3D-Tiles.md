@@ -12,7 +12,7 @@ The data folder contains a sample of the Washingthon D.C. city downloaded from t
 
 Create the buildings volumes in 3D Tiles format given as input data the `Building_Footprints_join_Building_3D_EPSG_26985.zip` shapefile that represent the buildings footprint.
 
-Below the workflow graph highlighting steps and tools:
+The workflow graph is presented below, highlighting steps and tools:
 
 ```mermaid
 graph LR;
@@ -25,13 +25,13 @@ Select `Building_Footprints_join_Building_3D_EPSG_26985 (.zip)` from input data 
 
 ![Select input data from User Interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-select-input-data.jpg)
 
-Update the geometry by creating a volume based on properties, change the `Upper limit height` to create a volume using following expression: `$minZ + (MAX_Z - MIN_Z)`; Where `$minZ` is the average minimum z of the feature geometry (computed) and `MAX_Z`/`MIN_Z` are properties of the features.
+Update the geometry by creating a volume based on properties, change the `Upper limit height` to create a volume using the following expression: `$minZ + (MAX_Z - MIN_Z)`; Where `$minZ` is the average minimum z of the feature geometry (computed) and `MAX_Z`/`MIN_Z` are properties of the features.
 
 ![Apply variables in user interface to change the geometries](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-modify-geometry.jpg)
 
 Generate 3D Tiles using the default properties by clicking on the `Create tileset` button.
 
-Tip: minimum and maximum geometric error could be adjusted to define the visibility range of the tileset in the map.
+Tip: minimum and maximum geometric error could be adjusted to define the visibility range of the tileset on the map.
 
 ![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-create-tileset.jpg)
 
@@ -39,4 +39,4 @@ Preview of generated 3D Tiles in Cesium.js by clicking on the `Tileset preview` 
 
 ![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-preview-tileset.jpg)
 
-The generated tileset can be find inside the `static/tilesets` directory inside the folder named `Building_Footprints_join_Building_3D_EPSG_26985`.
+The generated tileset can be found inside the `static/tilesets` directory in the sub-folder named `Building_Footprints_join_Building_3D_EPSG_26985`.

@@ -6,11 +6,11 @@ The digital twin toolbox must be up and running at http://localhost:3000 (see ["
 
 Download the sample data folder from this _link_, unzip the folder and add the files inside the `static/data/` directory (see ["Adding data"](Adding-data) section for more info).
 
-The data folder contains a sample of the Washingthon D.C. city downloaded from the open portal [opendata.dc.gov](https://opendata.dc.gov/search).
+The data folder contains a sample of the Washingthon D.C. city downloaded by the open portal [opendata.dc.gov](https://opendata.dc.gov/search).
 
 ## Objective
 
-Create tree instance models in 3D Tiles format given as input data the `Urban_Forestry_Street_Tree_Benefits_EPSG_26985.zip` shapefile that represent the position of trees.
+Create tree instance models in 3D Tiles format that represent the position of trees, given as input data the `Urban_Forestry_Street_Tree_Benefits_EPSG_26985.zip` shapefile.
 
 Below the workflow graph highlighting steps and tools:
 
@@ -27,7 +27,7 @@ Select `Urban_Forestry_Street_Tree_Benefits_EPSG_26985 (.zip)` from input data s
 
 Update geometry replacing the default cube with a tree model by changing the `Model (.glb)` field with the following string: `“tree.glb”`.
 
-Then click on the `Apply` button in the same section to update the data preview.
+Then, click on the `Apply` button in the same section to update the data preview.
 
 Note: the `“tree.glb”` model is provided by default in the `static/glb/` directory, additional model types in .glb format can be added to the `static/glb/` directory to be available by the `Model (.glb)` field.
 
@@ -41,4 +41,4 @@ Preview of generated 3D Tiles in Cesium.js by clicking on the `Tileset preview` 
 
 ![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-preview-tileset.jpg)
 
-The generated tileset can be find inside the `static/tilesets` directory inside the folder named `Urban_Forestry_Street_Tree_Benefits_EPSG_26985`.
+The generated tileset can be found inside the `static/tilesets` directory in the sub-folder named `Urban_Forestry_Street_Tree_Benefits_EPSG_26985`.

@@ -5,7 +5,7 @@ The page [http://locahost:3000](http://locahost:3000) shows a webapp with the fo
 - An interactive form on the top right corner
 - A logging dialog box on the top left corner (visible only when accessing data)
 
-![Initial application view](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/initial-view.png)
+![Initial application view](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/initial-view.jpg)
 
 The interactive form shows a select box at initialization that allows to select the data to process. After the first setup this select is empty because there is not data provided in the application.
 
@@ -17,4 +17,4 @@ The data can be included directly inside the folder `static/data` provided insid
 
 The select box will be populated with options after adding the files inside the `static/data` and refreshing the [http://locahost:3000](http://locahost:3000) page
 
-![Application shows the included data inside the select box](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/initial-view-with-data.png)
+![Application shows the included data inside the select box](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/initial-view-with-data.jpg)

@@ -1,4 +1,4 @@
-Due to the different nature of the input data there is need of specific workflows and tools, here a list of main libraries used inside this application:
+Due to the different nature of the input data there is a need of specific workflows and tools, here a list of the main libraries used inside this application:
 
 - [pg2b3dm](https://github.com/Geodan/pg2b3dm) Conversion of polyhedron geometries to 3DTiles
 - [i3dm.export](https://github.com/Geodan/i3dm.export) Conversion of point  geometries to 3DTiles

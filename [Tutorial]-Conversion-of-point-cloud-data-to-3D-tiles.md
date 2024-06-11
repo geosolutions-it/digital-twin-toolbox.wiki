@@ -1,4 +1,4 @@
-This tutorial shows how to convert a LAS file to 3D Tiles.
+This tutorial shows how to convert a point cloud in LAS format (.las file) to 3D Tiles.
 
 ## Prerequisites
 
@@ -10,7 +10,7 @@ Create the `1916_processed.las` file by following the section ["[Tutorial] Proce
 
 Create a point cloud in 3D Tiles format given as input data the `1916_processed.las` file.
 
-Below the workflow graph highlighting steps and tools:
+The workflow graph is presented below, highlighting steps and tools:
 
 ```mermaid
 graph LR;
@@ -39,4 +39,4 @@ Preview of generated 3D Tiles in Cesium.js by clicking on the `Tileset preview` 
 
 ![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-preview-tileset.jpg)
 
-The generated tileset can be find inside the `static/tilesets` directory inside the folder named `1916_processed`.
+The generated tileset can be found inside the `static/tilesets` directory in the sub-folder named `1916_processed`.

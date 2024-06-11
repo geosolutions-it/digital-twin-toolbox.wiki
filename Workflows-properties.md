@@ -1,4 +1,4 @@
-This application provides different workflows based on the input data: vector, point cloud or mesh. Each workflows exposes configurable properties for the supported processes.
+This application provides different workflows based on the input data: vector, point cloud or mesh. Each workflow exposes configurable properties for the supported processes.
 
 Below are listed available properties divided by type of workflow.
 
@@ -6,7 +6,7 @@ Below are listed available properties divided by type of workflow.
 
 The vector polygon workflow initializes when a shapefile in a .zip folder is selected, the interactive form lists the following sections:
 
-**Visualization options** allows to change how geometry are rendered in the 3D view, this has not effect on the output tileset. Properties:
+**Visualization options** allows to change how geometry is rendered in the 3D view, this has not to effect on the output tileset. Properties:
 
 Name | Description
 --- | ---

@@ -1,12 +1,6 @@
 This tutorial shows how to convert a shapefile with point geometries to 3D Tiles.
 
-## Prerequisites
-
-The digital twin toolbox must be up and running at http://localhost:3000 (see ["Setup and usage"](Setup-and-usage) for more info)
-
-Download the sample data folder from this _link_, unzip the folder and add the files inside the `static/data/` directory (see ["Adding data"](Adding-data) section for more info).
-
-The data folder contains a sample of the Washingthon D.C. city downloaded by the open portal [opendata.dc.gov](https://opendata.dc.gov/search).
+See the [Prerequisites](Tutorials#prerequisites) section before starting this tutorial.
 
 ## Objective
 

@@ -1,10 +1,6 @@
 This tutorial shows how to convert a point cloud in LAS format (.las file) to 3D Tiles.
 
-## Prerequisites
-
-The digital twin toolbox must be up and running at http://localhost:3000 (see ["Setup and usage"](Setup-and-usage) for more info)
-
-Create the `1916_processed.las` file by following the section ["[Tutorial] Processing of point cloud data, vertical datum shift and colorization"]([Tutorial]-Processing-of-point-cloud-data,-vertical-datum-shift-and-colorization).
+See the [Prerequisites](Tutorials#prerequisites) section before starting this tutorial.
 
 ## Objective
 

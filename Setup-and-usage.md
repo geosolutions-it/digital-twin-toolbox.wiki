@@ -10,8 +10,11 @@ The goal of this page is to instruct the users on how run the toolbox locally in
 
 In order to move on, please clone the repository
 
+> [!NOTE] 
+> On Windows OS is important to clone the repository with the original line endings, in particular the `start.sh` file needs to end with `LF` and not `CRLF` (see https://github.com/geosolutions-it/digital-twin-toolbox/issues/23)
+
 ```bash
-git clone https://github.com/geosolutions-it/digital-twin-toolbox
+git clone -c core.autocrlf=false https://github.com/geosolutions-it/digital-twin-toolbox
 ```
 
 Navigate in the cloned `digital-twin-toolbox` repository

@@ -1,20 +1,26 @@
 
-The page [http://locahost:3000](http://locahost:3000) shows a webapp with the following structure:
+The page [http://locahost](http://locahost) redirects to the login page for not authenticated user.
+Is is possible to login using the email/password equal to the environment variables `FIRST_SUPERUSER`/`FIRST_SUPERUSER_PASSWORD` setup in the .env file
 
-- 3D viewer on the background
-- An interactive form on the top right corner
-- A logging dialog box on the top left corner (visible only when accessing data)
+![login page](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/login.png)
 
-![Initial application view](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/initial-view.jpg)
+After the login click on the `Assets` menu item on the left sidebar to access the list of available assets
 
-The interactive form shows a select box at initialization that allows to select the data to process. After the first setup this select is empty because there is not data provided in the application.
+![Assets list page](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/assets-list.png)
 
-The data can be included directly inside the folder `static/data` provided inside this repository. The data supported are:
+New assets can be uploaded clicking the `+ Add Asset` button and selecting a file with the `Choose file` input.
 
-- `Vector data` shapefile in .zip folder
-- `Point cloud data` .las files
-- `Mesh data` (Experimental) .ply files generated from the .las files
+![Asset upload](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/asset-upload.png)
 
-The select box will be populated with options after adding the files inside the `static/data` and refreshing the [http://locahost:3000](http://locahost:3000) page
+The supported data types are:
 
-![Application shows the included data inside the select box](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/initial-view-with-data.jpg)
+- `Vector data` shapefile in .shp.zip folder. Please ensure the compressed folder ends with .shp.zip or it will not be accepted as .zip
+- `Point cloud data` .las or .laz files
+- `Raster images` .tif or .tiff files
+- `Models` .glb files
+
+![List of uploaded assets](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/assets-uploaded.png)
+
+The asset table shows information about the upload status, the asset can be used inside a pipeline once the status is equal to `SUCCESS`
+
+Model GLB samples for point geometries are available inside the `/backend/samples` folder: model.glb, tree.glb and cone.glb.

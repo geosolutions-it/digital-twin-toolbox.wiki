@@ -4,33 +4,36 @@ See the [Prerequisites](Tutorials#prerequisites) section before starting this tu
 
 ## Objective
 
-Create the buildings volumes in 3D Tiles format given as input data the `Building_Footprints_join_Building_3D_EPSG_26985.zip` shapefile that represent the buildings footprint.
+Create the buildings volumes in 3D Tiles format given as input data the `Building_Footprints_join_Building_3D_EPSG_26985.shp.zip` shapefile that represent the buildings footprint.
 
 The workflow graph is presented below, highlighting steps and tools:
 
 ```mermaid
 graph LR;
-    data{static/data/}-->shp("Shapefile Polygon/LineString (.zip)")-->geom_polygon[Geometry Manipulation]-->postgis_polygon[PostGIS]-->pg2b3dm-->3d_batched((3DTiles))-->tilesets{static/tilesets/};
+    shp("Shapefile Polygon/LineString (.shp.zip)")-->geom_polygon[Geometry Manipulation]-->postgis_polygon[PostGIS]-->pg2b3dm-->3d_batched((3DTiles));
 ```
 
 ## Steps
 
-Select `Building_Footprints_join_Building_3D_EPSG_26985 (.zip)` from input data section, the data preview renders the building footprint surfaces as initial view.
+Select the `Pipelines` menu item in the left sidebar and then click on the `+ Add Pipeline` to create a new pipeline.
+In the `Add Pipeline` dialog enter `Buildings` as title and select the `Building_Footprints_join_Building_3D_EPSG_26985.shp.zip` from the asset dropdown then click on save.
 
-![Select input data from User Interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-select-input-data.jpg)
+![Create a new pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-create-pipeline.png)
 
-Update the geometry by creating a volume based on properties, change the `Upper limit height` to create a volume using the following expression: `$minZ + (MAX_Z - MIN_Z)`; Where `$minZ` is the average minimum z of the feature geometry (computed) and `MAX_Z`/`MIN_Z` are properties of the features.
+A new pipeline is available in the table, click on the title to enter the edit page
 
-![Apply variables in user interface to change the geometries](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-modify-geometry.jpg)
+![Edit the pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-edit-pipeline.png)
 
-Generate 3D Tiles using the default properties by clicking on the `Create tileset` button.
+Update the geometry by creating a volume based on properties, change the `Upper limit height` using the expression dropdown to create a volume generating the following expression: `(func($minZ) + (var(max_z) - var(max_z)))`; Where `$minZ` is the average minimum z of the feature geometry (computed) and `max_z`/`max_z` are properties of the features.
+
+![Change polygons geometry using an expression](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-expression-pipeline.png)
+
+Generate 3D Tiles by clicking on the `Run` button. (The generated tileset can be downloaded from the user interface with the download icon near the `SUCCESS` status tag.)
 
 Tip: minimum and maximum geometric error could be adjusted to define the visibility range of the tileset on the map.
 
-![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-create-tileset.jpg)
+![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-create-3dtiles.png)
 
-Preview of generated 3D Tiles in Cesium.js by clicking on the `Tileset preview` button in the feedback box.
+Preview of generated 3D Tiles in Cesium.js by clicking on the tileset link under the `SUCCESS` status tag.
 
-![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-preview-tileset.jpg)
-
-The generated tileset can be found inside the `static/tilesets` directory in the sub-folder named `Building_Footprints_join_Building_3D_EPSG_26985`.
+![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-preview-3dtiles.jpg)

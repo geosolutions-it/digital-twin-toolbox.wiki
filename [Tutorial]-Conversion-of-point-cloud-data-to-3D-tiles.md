@@ -4,35 +4,39 @@ See the [Prerequisites](Tutorials#prerequisites) section before starting this tu
 
 ## Objective
 
-Create a point cloud in 3D Tiles format given as input data the `1916_processed.las` file.
+Create a point cloud in 3D Tiles format given as input data the `1916.las` and `1916.tif`. 
+The 3D Tiles will be colorized with the RGB values from the `1916.tif` ortophoto image.
 
 The workflow graph is presented below, highlighting steps and tools:
 
 ```mermaid
 graph LR;
-    data{static/data/}-->las("Point Cloud (.las)")-->py3dtiles-->3d_point_cloud((3DTiles))-->tilesets{static/tilesets/};
+    las("Point Cloud (.las)")-->las_processing[Processing with PDAL]-->py3dtiles-->3d_point_cloud((3DTiles));
 ```
 
 ## Steps
 
-Select `1916_processed (.las)` from input data section
-then click the `Create a data sample for preview` button, now the preview shows the color of the raster image applied to the processed point cloud data.
+Select the `Pipelines` menu item in the left sidebar and then click on the `+ Add Pipeline` to create a new pipeline.
+In the `Add Pipeline` dialog enter `Point Cloud` as title and select the `1916.las` from the asset dropdown then click on save.
 
-![Select input data from User Interface and create preview](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-select-input-data.jpg)
+![Create a new pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-create-pipeline.png)
 
-Retrieve metadata information by clicking on the `Get projection` button, the `EPSG:26985` authority code will be used after in the tiling process.
+A new pipeline is available in the table, click on the title to enter the edit page
 
-![Get projection metadata from UI](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-metadata.jpg)
+![Edit the pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-edit-pipeline.png)
 
-Generate 3D Tiles by clicking on the `Create tileset` button using following properties:
+Edit available fields with following values:
 
-- Add the projection authority number `26985` in the CRS number field
+- Select the `1916.tif` image inside the `Image for colorization` field
+- Apply a vertical datum shift checking the `Convert to ellipsoidal height` field. The Cesium viewer expects [altitude above the ellipsoid](https://cesium.com/blog/2015/10/26/cloudahoy-migration-to-cesium/#altitude-sea-level-and-the-ellipsoid) for this reason we need to convert it when the original data has elevation above the see level (as in the `1916.las` file)
 - Add a geometric error scale factor of `0.15`
 
-![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-create-tileset.jpg)
+![Edit form values for point cloud pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-edit-fields.png)
 
-Preview of generated 3D Tiles in Cesium.js by clicking on the `Tileset preview` button in the feedback box
+Generate 3D Tiles by clicking on the `Run` button. (The generated tileset can be downloaded from the user interface with the download icon near the `SUCCESS` status tag.)
 
-![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-preview-tileset.jpg)
+![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-create-3dtiles.png)
 
-The generated tileset can be found inside the `static/tilesets` directory in the sub-folder named `1916_processed`.
+Preview of generated 3D Tiles in Cesium.js by clicking on the tileset link under the `SUCCESS` status tag.
+
+![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/las-preview-3dtiles.jpg)

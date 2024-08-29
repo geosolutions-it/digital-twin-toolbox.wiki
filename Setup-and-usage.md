@@ -5,8 +5,8 @@ From the official documentation Docker is described as _an open platform for dev
 
 You can run it in any platform (e.g GNU/Linux, Windows, MacOS). The following installation process has been tested on Windows and Ubuntu 22.04 using Docker V26.1.2
 
-## Setup and Installation using Docker
-The goal of this page is to instruct the users on how run the toolbox locally in order to process raw data and generate 3D Tiles dataset.
+## Quick start: Setup and Installation using Docker
+The goal of this page is to instruct the users on how run the application locally in order to process assets and generate 3D Tiles dataset.
 
 In order to move on, please clone the repository
 
@@ -23,10 +23,10 @@ Navigate in the cloned `digital-twin-toolbox` repository
 cd ./digital-twin-toolbox
 ```
 
-Copy the `.env.sample` and rename it to `.env`, this file include the default variable to initialize the application
+Build the frontend and backend images with
 
 ```bash
-cp .env.sample .env
+docker compose build frontend backend
 ```
 
 Start the application with
@@ -35,16 +35,4 @@ Start the application with
 docker compose up
 ```
 
-After the docker containers are running is possible to access the client at: [http://locahost:3000](http://locahost:3000)
-
-## Environment variables
-
-The toolbox application allows to customize some environment variables by editing the `.env` file.
-Here below a list of available variables with description: 
-
-name | description | default
---- | --- | ---
-DEVELOPMENT | if `true` enable the watch listener to rebuild the client and server on file changes | false
-NGINX_PORT | editing this value changes the webapp url port. For example, if the default value 3000 is changed to 4000, the webapp is accessible using the following URL: http://localhost:4000 | 3000
-
-For any issue during the installation process, please let us know opening a related issue.
+After the docker containers are running is possible to access the client at: [http://localhost](http://localhost)

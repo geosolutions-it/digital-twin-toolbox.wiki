@@ -1,136 +1,43 @@
-This application provides different workflows based on the input data: vector, point cloud or mesh. Each workflow exposes configurable properties for the supported processes.
+This application provides different workflows based on the input data: vector or point cloud. Each workflow exposes configurable properties for the supported processes.
 
 Below are listed available properties divided by type of workflow.
 
 ## Vector polygons workflow properties
 
-The vector polygon workflow initializes when a shapefile in a .zip folder is selected, the interactive form lists the following sections:
-
-**Visualization options** section allows to change how geometry is rendered in the 3D view, this has not effect on the output tileset. Properties:
+The vector polygon workflow initializes when a shapefile asset  with point polygon is associated with a pipeline, the interactive form lists the following properties:
 
 Name | Description
 --- | ---
-`Wireframe` | shows the rendered geometry with a wireframes style
-
-**Geometry options** allows to modify the input geometry. Properties:
-
-Name | Description
---- | ---
-`Lower limit height (m)` | lower limit in meters of generated extruded geometry. It can use expression
-`Upper limit height (m)` | upper limit in meters of generated extruded geometry. It can use expression
-`Translate z (m)` | translate all the geometry along the z axis for the given distance in meters. It can use expression
-`Width for line and point` | width in meters for line geometries. It can use expression
-`Apply` | action button to apply all the above properties to the geometry
-
-**Tiling options** section allows to create a 3DTiles output based on the previewed data. Properties:
-
-Name | Description
---- | ---
-`Max features per tile` | number of maximum features per tile
+`Lower limit height` | lower limit in meters of generated extruded geometry. It can use expression
+`Upper limit height` | upper limit in meters of generated extruded geometry. It can use expression
+`Translate z` | translate all the geometry along the z axis for the given distance in meters. It can use expression
+`Maximum features per tile` | number of maximum features per tile
+`Maximum geometric error` | maximum geometric error, used to define when the tileset will be visible based on the distance from the camera
+`Minimum geometric error` | minimum geometric error, used to define when the tileset will be visible based on the distance from the camera
+`Remove bottom surface` | shading option for the generated mesh files inside the tileset
 `Double sided` | shading option for the generated mesh files inside the tileset
-`Max geometric error (m)` | maximum geometric error, used to define when the tileset will be visible based on the distance from the camera
-`Min geometric error (m)` | minimum geometric error, used to define when the tileset will be visible based on the distance from the camera
-`Create tileset` | action to initialize the creation of tileset based on the above properties
 
 ## Vector point workflow properties
 
-The vector point workflow initializes when a shapefile in a .zip folder is selected, the interactive form lists the following sections:
-
-**Geometry options** section allows to modify the input geometry. Properties:
+The vector point workflow initializes when a shapefile asset with point geometry is associated with a pipeline, the interactive form lists the following properties:
 
 Name | Description
 --- | ---
-`Model (.glb)` | the name of a .glb model provided inside the `static/glb` folder. It can use expression
-`Rotation (deg)` | the rotation of the model in degrees. It can use expression
-`Scale (m)` | the scale of the model in meters. It can use expression
-`Translate z (m)` | translate all the geometry along the z axis for the given distance in meters. It can use expression
-`Apply` | action button to apply all the above properties to the geometry
-
-**Tiling options** allows to create a 3DTiles output based on the previewed data. Properties:
-
-Name | Description
---- | ---
-`Max features per tile` | number of maximum features per tile
-`Max geometric error (m)` | maximum geometric error, used to define when the tileset will be visible based on the distance from the camera
-`Create tileset` | action to initialize the creation of tileset based on the above properties
+`Model filename` | the name of a .glb model available in the uploaded assets. It can use expression
+`Model rotation` | the rotation of the model in degrees. It can use expression
+`Model scale` | the scale of the model in meters. It can use expression
+`Translate z` | translate all the geometry along the z axis for the given distance in meters. It can use expression
+`Minimum features per tile` | number of maximum features per tile
+`Minimum geometric error` | maximum geometric error, used to define when the tileset will be visible based on the distance from the camera
 
 ## Point cloud workflow properties
 
-The point cloud workflow initializes when a .las file is selected, the interactive form lists the following sections:
-
-**Visualization options** section creates a preview for the selected data. Properties:
+The point cloud workflow initializes when a .las file s associated with a pipeline, the interactive form lists the following properties:
 
 Name | Description
 --- | ---
-`Create a data sample for preview` | 
-
-**Metadata** allows to retrieve some information from the selected data. Properties:
-
-Name | Description
---- | ---
-`Count points` | action that returns the counts of points of the selected data
-`Get projection` | action that returns the horizontal and vertical projection of the selected data
-
-**Process data** section allows to process the selected data and it creates a new .las file that could be processed separately. Properties:
-
-Name | Description
---- | ---
-`Output file name` | name of the new .las file
-`From CRS` | the projection of the current selected data
-`To CRS` | the target projection for the conversion
-`Ground classification` | apply the ground classification
 `Sample radius` | reduce the point cloud based on a radius in meters
-`Raster image` | the name of a raster image available in `static/data` that could be used to colorize the point cloud
-`Start processing` | action to initialize the creation of a new point cloud based on the previous properties
-
-**Tiling options** section allows to create a 3DTiles output based on the previewed data. Properties:
-
-Name | Description
---- | ---
-`CRS number` | authority number of the coordinates system of the selected data (eg EPSG:26985 -> 26985)
+`Image for colorization` | the name of a raster image available in the uploaded assets that could be used to colorize the point cloud
+`Convert to ellipsoidal` | try to convert the point height to ellipsoidal values
+`Ground classification` | apply the ground classification
 `Geometric error scale factor` | a factor to adjust the default geometric error generated by the process. This value is applied to all the geometricError in the tileset.json with by multiplication
-`Create tileset` | action to initialize the creation of tileset based on the above properties
-
-**Mesh options** section allows to create a mesh output in .ply format based on the previewed data. Properties:
-
-Name | Description
---- | ---
-`Point cloud poisson depth` | the depth value to apply to the poisson surface reconstruction
-`Point cloud poisson scale` | the scale value to apply to the poisson surface reconstruction
-`Remove vertices threshold` | a threshold value between 0 and 1 to remove vertices far away from the point cloud based on density value generated by the poisson surface reconstruction process
-`Create mesh` | action to create a mesh based on the above selected properties
-
-## Mesh workflow properties (Experimental)
-
-**Note: this workflow is still a work in progress**
-
-The mesh workflow initializes when a .ply file is selected, the interactive form lists the following sections:
-
-**Visualization options** section creates a preview for the selected data. Properties:
-
-Name | Description
---- | ---
-`Create a data sample for preview` |
-
-**Tiling options** section allows to create a 3DTiles output based on the previewed data. Properties:
-
-Name | Description
---- | ---
-`CRS` | coordinate reference system of the center of the mesh
-`Tileset depth` | subdivision depth of the tileset (2^depth)
-`Geometric errors` | list of geometric errors to apply to the generated tileset.json
-`Z offset (m)` | translate all the mesh along the z axis for the given distance in meters
-`Mesh faces count` | expected maximum count of faces for the imported .ply mesh
-`Tile faces count` | expected maximum count of faces for each tile
-`Remove doubles factor` | factor value to reduce the count of faces based on the matrix level of the tileset
-`Orthophoto image` | a image to be used as texture, if this is missing the value for vertex color will be used
-`Create tileset` | action to initialize the creation of tileset based on the above properties
-
-**Tileset.json options** section allows to update the tileset.json if already available. Properties:
-
-Name | Description
---- | ---
-`CRS` | coordinate reference system of the center of the mesh
-`Geometric errors` | list of geometric errors to apply to the generated tileset.json
-`Z offset (m)` | translate all the mesh along the z axis for the given distance in meters
-`Update tileset.json` | action to update the tileset.json based on the above properties

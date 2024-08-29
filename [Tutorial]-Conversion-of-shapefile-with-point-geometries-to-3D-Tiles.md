@@ -4,35 +4,34 @@ See the [Prerequisites](Tutorials#prerequisites) section before starting this tu
 
 ## Objective
 
-Create tree instance models in 3D Tiles format that represent the position of trees, given as input data the `Urban_Forestry_Street_Tree_Benefits_EPSG_26985.zip` shapefile.
+Create tree instance models in 3D Tiles format that represent the position of trees, given as input data the `Urban_Forestry_Street_Tree_Benefits_EPSG_26985.shp.zip` shapefile.
 
 Below the workflow graph highlighting steps and tools:
 
 ```mermaid
 graph LR;
-    data{static/data/}-->shp_point("Shapefile Point (.zip)")-->geom_point[Geometry Manipulation]-->postgis_point[PostGIS]-->i3dm.export-->3d_intance((3DTiles))-->tilesets{static/tilesets/};
+    shp_point("Shapefile Point (.shp.zip)")-->geom_point[Geometry Manipulation]-->postgis_point[PostGIS]-->i3dm.export-->3d_intance((3DTiles));
 ```
 
 ## Steps
 
-Select `Urban_Forestry_Street_Tree_Benefits_EPSG_26985 (.zip)` from input data section, the data preview renders the tree points as cubes by default.
+Select the `Pipelines` menu item in the left sidebar and then click on the `+ Add Pipeline` to create a new pipeline.
+In the `Add Pipeline` dialog enter `Trees` as title and select the `Urban_Forestry_Street_Tree_Benefits_EPSG_26985.shp.zip` from the asset dropdown then click on save.
 
-![Select input data from User Interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-select-input-data.jpg)
+![Create a new pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-create-pipeline.png)
 
-Update geometry replacing the default cube with a tree model by changing the `Model (.glb)` field with the following string: `“tree.glb”`.
+A new pipeline is available in the table, click on the title to enter the edit page
 
-Then, click on the `Apply` button in the same section to update the data preview.
+![Edit the pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-edit-pipeline.png)
 
-Note: the `“tree.glb”` model is provided by default in the `static/glb/` directory, additional model types in .glb format can be added to the `static/glb/` directory to be available by the `Model (.glb)` field.
+Update geometry using the tree model by selecting it from the `Model filename` field
 
-![Apply variables in user interface to change the geometries](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-modify-geometry.jpg)
+![Change point model](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-change-model.png)
 
-Generate 3D Tiles using the default properties by clicking on the `Create tileset` button
+Generate 3D Tiles by clicking on the `Run` button. (The generated tileset can be downloaded from the user interface with the download icon near the `SUCCESS` status tag.)
 
-![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-create-tileset.jpg)
+![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-create-3dtiles.png)
 
-Preview of generated 3D Tiles in Cesium.js by clicking on the `Tileset preview` button in the feedback box
+Preview of generated 3D Tiles in Cesium.js by clicking on the tileset link under the `SUCCESS` status tag.
 
-![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-preview-tileset.jpg)
-
-The generated tileset can be found inside the `static/tilesets` directory in the sub-folder named `Urban_Forestry_Street_Tree_Benefits_EPSG_26985`.
+![Visualize the tileset output result in a Cesium viewer](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/point-preview-3dtiles.jpg)

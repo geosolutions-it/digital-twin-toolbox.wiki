@@ -7,4 +7,4 @@ This project is still a work in progress and this application **is not** product
 
 Please, check the table of contents on the right to get to know more.
 
-![Application viewer with extruded polygons](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/vector-polygon-geometry.jpg)
+![Application viewer with extruded polygons](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/digital-twin-toolbox.png)

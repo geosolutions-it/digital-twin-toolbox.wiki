@@ -4,7 +4,7 @@ Is is possible to login using the email/password equal to the environment variab
 
 ![login page](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/login.png)
 
-After the login click on the `Assets` menu item on the left sidebar to access the list of available assets
+After the login, click on the `Assets` menu item on the left sidebar to access the list of available assets
 
 ![Assets list page](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/assets-list.png)
 

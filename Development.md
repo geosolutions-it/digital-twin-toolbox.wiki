@@ -36,7 +36,7 @@ The new line might look like:
 * Save the file.
   * **Note for Windows**: Make sure you save the file as "All files", without an extension of `.txt`. By default, Windows tries to add the extension. Make sure the file is saved as is, without extension.
 
-...that will make your computer think that the fake local domain is served by that custom IP, and when you open that URL in your browser, it will talk directly to your locally running server when it is asked to go to `dev.example.com` and think that it is a remote server while it is actually running in your computer.
+That will make your computer think that the fake local domain is served by that custom IP, and when you open that URL in your browser, it will talk directly to your locally running server when it is asked to go to `dev.example.com` and think that it is a remote server while it is actually running in your computer.
 
 To configure it in your stack, follow the section **Change the development "domain"** below, using the domain `dev.example.com`.
 
@@ -86,7 +86,7 @@ They also use some additional configurations taken from environment variables se
 
 The `.env` file is the one that contains all your configurations, generated keys and passwords, etc.
 
-Depending on your workflow, you could want to exclude it from Git, for example if your project is public. In that case, you would have to make sure to set up a way for your CI tools to obtain it while building or deploying your project.
+Depending on your workflow, it might be possible to exclude it from Git, for example if a project is public. In that case, please ensure to set up a way for CI tools to obtain it while building or deploying the project.
 
 One way to do it could be to add each environment variable to your CI/CD system, and updating the `docker-compose.yml` file to read that specific env var instead of reading the `.env` file.
 

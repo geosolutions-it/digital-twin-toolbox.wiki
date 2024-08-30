@@ -109,7 +109,7 @@ There you can use the script `/start-reload.sh` to run the debug live reloading 
 $ bash /start-reload.sh
 ```
 
-...it will look like:
+It will look like:
 
 ```console
 root@7f2607af31c3:/app# bash /start-reload.sh
@@ -119,7 +119,7 @@ and then hit enter. That runs the live reloading server that auto reloads when i
 
 Nevertheless, if it doesn't detect a change but a syntax error, it will just stop with an error. But as the container is still alive and you are in a Bash session, you can quickly restart it after fixing the error, running the same command ("up arrow" and "Enter").
 
-...this previous detail is what makes it useful to have the container alive doing nothing and then, in a Bash session, make it run the live reload server.
+This previous detail is what makes it useful to have the container alive doing nothing and then, in a Bash session, make it run the live reload server.
 
 ### Backend tests
 

@@ -2,13 +2,13 @@
 
 You might want to use something different than `localhost` as the domain. For example, if you are having problems with cookies that need a subdomain, and Chrome is not allowing you to use `localhost`.
 
-In that case, you have two options: you could use the instructions to modify your system `hosts` file with the instructions below in **Development with a custom IP** or you can just use `localhost.tiangolo.com`, it is set up to point to `localhost` (to the IP `127.0.0.1`) and all its subdomains too. And as it is an actual domain, the browsers will store the cookies you set during development, etc.
+In that case, you have two options: you could use the instructions to modify your system `hosts` file with the instructions below in **Development with a custom IP** or you can just use `localhost.dtt-project.com`, it is set up to point to `localhost` (to the IP `127.0.0.1`) and all its subdomains too. And as it is an actual domain, the browsers will store the cookies you set during development, etc.
 
-If you used the default CORS enabled domains while generating the project, `localhost.tiangolo.com` was configured to be allowed. If you didn't, you will need to add it to the list in the variable `BACKEND_CORS_ORIGINS` in the `.env` file.
+If you used the default CORS enabled domains while generating the project, `localhost.dtt-project.com` was configured to be allowed. If you didn't, you will need to add it to the list in the variable `BACKEND_CORS_ORIGINS` in the `.env` file.
 
-To configure it in your stack, follow the section **Change the development "domain"** below, using the domain `localhost.tiangolo.com`.
+To configure it in your stack, follow the section **Change the development "domain"** below, using the domain `localhost.dtt-project.com`.
 
-After performing those steps you should be able to open: http://localhost.tiangolo.com and it will be served by your stack in `localhost`.
+After performing those steps you should be able to open: http://localhost.dtt-project.com and it will be served by your stack in `localhost`.
 
 Check all the corresponding available URLs in the section at the end.
 
@@ -59,7 +59,7 @@ DOMAIN=localhost
 * Change it to the domain you are going to use, e.g.:
 
 ```
-DOMAIN=localhost.tiangolo.com
+DOMAIN=localhost.dtt-project.com
 ```
 
 That variable will be used by the Docker Compose files.
@@ -160,14 +160,14 @@ Traefik UI: http://localhost:8090
 
 Development URLs, for local development.
 
-Frontend: http://localhost.tiangolo.com
+Frontend: http://localhost.dtt-project.com
 
-Backend: http://localhost.tiangolo.com/api/
+Backend: http://localhost.dtt-project.com/api/
 
-Automatic Interactive Docs (Swagger UI): http://localhost.tiangolo.com/docs
+Automatic Interactive Docs (Swagger UI): http://localhost.dtt-project.com/docs
 
-Automatic Alternative Docs (ReDoc): http://localhost.tiangolo.com/redoc
+Automatic Alternative Docs (ReDoc): http://localhost.dtt-project.com/redoc
 
-Adminer: http://localhost.tiangolo.com:8080
+Adminer: http://localhost.dtt-project.com:8080
 
-Traefik UI: http://localhost.tiangolo.com:8090
+Traefik UI: http://localhost.dtt-project.com:8090

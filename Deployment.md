@@ -8,7 +8,7 @@ You can use CI/CD (continuous integration and continuous deployment) systems to 
 
 * Have a remote server ready and available.
 * Configure the DNS records of your domain to point to the IP of the server you just created.
-* Configure a wildcard subdomain for your domain, so that you can have multiple subdomains for different services, e.g. `*.ddt-project.example.com`. This will be useful for accessing different components, like `traefik.ddt-project.example.com`, `adminer.ddt-project.example.com`, etc. And also for `staging`, like `staging.ddt-project.example.com`, `staging.adminer.ddt-project.example.com`, etc.
+* Configure a wildcard subdomain for your domain, so that you can have multiple subdomains for different services, e.g. `*.dtt-project.example.com`. This will be useful for accessing different components, like `traefik.dtt-project.example.com`, `adminer.dtt-project.example.com`, etc. And also for `staging`, like `staging.dtt-project.example.com`, `staging.adminer.dtt-project.example.com`, etc.
 * Install and configure [Docker](https://docs.docker.com/engine/install/) on the remote server (Docker Engine, not Docker Desktop).
 
 ## Public Traefik
@@ -74,7 +74,7 @@ echo $HASHED_PASSWORD
 * Create an environment variable with the domain name for your server, e.g.:
 
 ```bash
-export DOMAIN=ddt-project.example.com
+export DOMAIN=dtt-project.example.com
 ```
 
 * Create an environment variable with the email for Let's Encrypt, e.g.:
@@ -116,13 +116,13 @@ export ENVIRONMENT=production
 Set the `DOMAIN`, by default `localhost` (for development), but when deploying you would use your own domain, for example:
 
 ```bash
-export DOMAIN=ddt-project.example.com
+export DOMAIN=dtt-project.example.com
 ```
 
 You can set several variables, like:
 
 * `PROJECT_NAME`: The name of the project, used in the API for the docs and emails.
-* `STACK_NAME`: The name of the stack used for Docker Compose labels and project name, this should be different for `staging`, `production`, etc. You could use the same domain replacing dots with dashes, e.g. `ddt-project-example-com` and `staging-ddt-project-example-com`.
+* `STACK_NAME`: The name of the stack used for Docker Compose labels and project name, this should be different for `staging`, `production`, etc. You could use the same domain replacing dots with dashes, e.g. `dtt-project-example-com` and `staging-dtt-project-example-com`.
 * `BACKEND_CORS_ORIGINS`: A list of allowed CORS origins separated by commas.
 * `SECRET_KEY`: The secret key for the project, used to sign tokens.
 * `FIRST_SUPERUSER`: The email of the first superuser, this superuser will be the one that can create new users.
@@ -162,28 +162,28 @@ For production you wouldn't want to have the overrides in `docker-compose.overri
 
 ## URLs
 
-Replace `ddt-project.example.com` with your domain.
+Replace `dtt-project.example.com` with your domain.
 
 ### Main Traefik Dashboard
 
-Traefik UI: `https://traefik.ddt-project.example.com`
+Traefik UI: `https://traefik.dtt-project.example.com`
 
 ### Production
 
-Frontend: `https://ddt-project.example.com`
+Frontend: `https://dtt-project.example.com`
 
-Backend API docs: `https://ddt-project.example.com/docs`
+Backend API docs: `https://dtt-project.example.com/docs`
 
-Backend API base URL: `https://ddt-project.example.com/api/`
+Backend API base URL: `https://dtt-project.example.com/api/`
 
-Adminer: `https://adminer.ddt-project.example.com`
+Adminer: `https://adminer.dtt-project.example.com`
 
 ### Staging
 
-Frontend: `https://staging.ddt-project.example.com`
+Frontend: `https://staging.dtt-project.example.com`
 
-Backend API docs: `https://staging.ddt-project.example.com/docs`
+Backend API docs: `https://staging.dtt-project.example.com/docs`
 
-Backend API base URL: `https://staging.ddt-project.example.com/api/`
+Backend API base URL: `https://staging.dtt-project.example.com/api/`
 
-Adminer: `https://adminer.staging.ddt-project.example.com`
+Adminer: `https://adminer.staging.dtt-project.example.com`

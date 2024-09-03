@@ -11,7 +11,7 @@ The goal of this page is to instruct the users on how run the application locall
 In order to move on, please clone the repository
 
 > [!NOTE] 
-> On Windows OS is important to clone the repository with the original line endings, in particular the `start.sh` file needs to end with `LF` and not `CRLF` (see https://github.com/geosolutions-it/digital-twin-toolbox/issues/23)
+> On Windows OS is important to clone the repository with the original line endings, in particular the `.sh` files needs to end with `LF` and not `CRLF` (see https://github.com/geosolutions-it/digital-twin-toolbox/issues/23)
 
 ```bash
 git clone -c core.autocrlf=false https://github.com/geosolutions-it/digital-twin-toolbox
@@ -21,12 +21,6 @@ Navigate in the cloned `digital-twin-toolbox` repository
 
 ```bash
 cd ./digital-twin-toolbox
-```
-
-Build the frontend and backend images with
-
-```bash
-docker compose build frontend backend
 ```
 
 Start the application with

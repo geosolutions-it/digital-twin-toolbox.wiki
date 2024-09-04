@@ -14,7 +14,7 @@ New assets can be uploaded clicking the `+ Add Asset` button and selecting a fil
 
 The supported data types are:
 
-- `Vector data` shapefile in .shp.zip folder. Please ensure the compressed folder ends with .shp.zip or it will not be accepted as .zip
+- `Vector data` shapefile in .shp.zip folder (ensure the shapefile compressed folders end with .shp.zip or it will not be accepted as .zip)
 - `Point cloud data` .las or .laz files
 - `Raster images` .tif or .tiff files
 - `Models` .glb files

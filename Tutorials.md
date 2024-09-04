@@ -10,6 +10,6 @@ This section provides some tutorials to learn how to use and manage processing w
 
 The digital twin toolbox must be up and running at http://localhost (see ["Setup and usage"](Setup-and-usage) for more info)
 
-Download the sample data folder from this [link](https://www.dropbox.com/scl/fo/f81mchkvuot7j1ffola8t/AKdwbA4uKHiGhw5w0bZqrK0?rlkey=58cx4smmufullk5g8r1di7yx5&e=3&st=xsjgftyz&dl=1), unzip the folder and upload the file in the application (see ["Adding data"](Adding-data) section for more info).
+Download the sample data folder from this [link](https://www.dropbox.com/scl/fo/1373mtf3yx3ztmgne34tq/AOwakTJ1wnaJZchPU5GfDoE?rlkey=kdxc44m7rm5d62och7i4nz0i5&st=m2sb4y0p&dl=1), unzip the folder and upload the file in the application (see ["Adding data"](Adding-data) section for more info).
 
 The data folder contains a sample of the Washingthon D.C. city downloaded by the open portal [opendata.dc.gov](https://opendata.dc.gov/search).

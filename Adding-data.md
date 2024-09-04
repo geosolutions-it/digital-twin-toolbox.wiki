@@ -23,4 +23,3 @@ The supported data types are:
 
 The asset table shows information about the upload status, the asset can be used inside a pipeline once the status is equal to `SUCCESS`
 
-Model GLB samples for point geometries are available inside the `/backend/samples` folder: model.glb, tree.glb and cone.glb.

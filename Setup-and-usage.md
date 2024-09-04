@@ -30,3 +30,12 @@ docker compose up
 ```
 
 After the docker containers are running is possible to access the client at: [http://localhost](http://localhost)
+
+## Build images locally
+
+The `docker compose up` command pulls the latest images from the registry.
+If you want to build the frontend and backend images locally run the following command:
+
+```bash
+docker compose build frontend backend
+```

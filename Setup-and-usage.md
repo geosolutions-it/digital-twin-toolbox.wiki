@@ -23,6 +23,12 @@ Navigate in the cloned `digital-twin-toolbox` repository
 cd ./digital-twin-toolbox
 ```
 
+Checkout to the latest release
+
+```bash
+git checkout v1.0.0-rc2
+```
+
 Start the application with
 
 ```bash

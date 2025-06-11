@@ -26,7 +26,7 @@ cd ./digital-twin-toolbox
 Checkout to the latest release
 
 ```bash
-git checkout v1.0.0-rc2
+git checkout v1.0.0-rc3
 ```
 
 Start the application with

@@ -8,7 +8,7 @@ You can use CI/CD (continuous integration and continuous deployment) systems to 
 
 * Have a remote server ready and available.
 * Configure the DNS records of your domain to point to the IP of the server you just created.
-* Configure a wildcard subdomain for your domain, so that you can have multiple subdomains for different services, e.g. `*.dtt-project.example.com`. This will be useful for accessing different components, like `traefik.dtt-project.example.com`, `adminer.dtt-project.example.com`, etc. And also for `staging`, like `staging.dtt-project.example.com`, `staging.adminer.dtt-project.example.com`, etc.
+* Configure a wildcard subdomain for your domain, so that you can have multiple subdomains for different services, e.g. `*.dtt-project.example.com`. This will be useful for accessing different components, like `traefik.dtt-project.example.com`, etc. And also for `staging`, like `staging.dtt-project.example.com`, etc.
 * Install and configure [Docker](https://docs.docker.com/engine/install/) on the remote server (Docker Engine, not Docker Desktop).
 
 ## Public Traefik
@@ -105,21 +105,28 @@ Now that you have Traefik in place you can deploy your project with Docker Compo
 
 ## Environment Variables
 
-You need to set some environment variables first.
+All the project configuration lives in the `.env` file, which the Docker Compose files load automatically (both for variable interpolation and via `env_file`). Create it from the provided template and edit the values:
+
+```bash
+cp .env.copy .env
+```
 
 Set the `ENVIRONMENT`, by default `local` (for development), but when deploying to a server you would put something like `staging` or `production`:
 
-```bash
-export ENVIRONMENT=production
+```
+ENVIRONMENT=production
 ```
 
 Set the `DOMAIN`, by default `localhost` (for development), but when deploying you would use your own domain, for example:
 
-```bash
-export DOMAIN=dtt-project.example.com
+```
+DOMAIN=dtt-project.example.com
 ```
 
-You can set several variables, like:
+> [!NOTE]
+> If you deploy through a CI/CD system you can also inject these as environment variables instead of editing the `.env` file.
+
+In the same `.env` file you can set several variables, like:
 
 * `PROJECT_NAME`: The name of the project, used in the API for the docs and emails.
 * `STACK_NAME`: The name of the stack used for Docker Compose labels and project name, this should be different for `staging`, `production`, etc. You could use the same domain replacing dots with dashes, e.g. `dtt-project-example-com` and `staging-dtt-project-example-com`.
@@ -136,7 +143,12 @@ You can set several variables, like:
 * `POSTGRES_PASSWORD`: The Postgres password.
 * `POSTGRES_USER`: The Postgres user, you can leave the default.
 * `POSTGRES_DB`: The database name to use for this application. You can leave the default of `app`.
+* `POSTGRES_TASKS_DB`: The database name used to store the background tasks state. You can leave the default of `tasks`.
 * `SENTRY_DSN`: The DSN for Sentry, if you are using it.
+* `DOCKER_IMAGE_BACKEND`, `DOCKER_IMAGE_FRONTEND`, `DOCKER_IMAGE_WORKER_VECTOR`, `DOCKER_IMAGE_WORKER_POINT_CLOUD`: The Docker registry images to pull/build for each component.
+* `TAG`: The image tag to use, e.g. `latest` or a specific release.
+* `CELERY_WORKER_CONCURRENCY`: Number of concurrent tasks each worker processes.
+* `DTT_ENABLE_USERS_MANAGEMENT`: When set to `False` it removes user management; uploads become available to everybody and all actions are performed as the default superuser. Set to `False` only in controlled environments.
 
 ### Generate secret keys
 
@@ -152,13 +164,13 @@ Copy the content and use that as password / secret key. And run that again to ge
 
 ### Deploy with Docker Compose
 
-With the environment variables in place, you can deploy with Docker Compose:
+With the environment variables in place, you can deploy with the `compose.sh` helper using the `--prod` flag and starting the workers you need:
 
 ```bash
-docker compose -f docker-compose.yml up -d
+./scripts/compose.sh --prod --workers vector,point-cloud -- up -d
 ```
 
-For production you wouldn't want to have the overrides in `docker-compose.override.yml`, that's why we explicitly specify `docker-compose.yml` as the file to use.
+For production you wouldn't want to have the overrides in `docker-compose.override.yml`, that's why the `--prod` flag excludes it.
 
 ## URLs
 
@@ -176,8 +188,6 @@ Backend API docs: `https://dtt-project.example.com/docs`
 
 Backend API base URL: `https://dtt-project.example.com/api/`
 
-Adminer: `https://adminer.dtt-project.example.com`
-
 ### Staging
 
 Frontend: `https://staging.dtt-project.example.com`
@@ -185,5 +195,3 @@ Frontend: `https://staging.dtt-project.example.com`
 Backend API docs: `https://staging.dtt-project.example.com/docs`
 
 Backend API base URL: `https://staging.dtt-project.example.com/api/`
-
-Adminer: `https://adminer.staging.dtt-project.example.com`

@@ -1,5 +1,5 @@
 
-The page [http://locahost](http://locahost) redirects to the login page for not authenticated user.
+The page [http://localhost](http://localhost) redirects to the login page for not authenticated user.
 Is is possible to login using the email/password equal to the environment variables `FIRST_SUPERUSER`/`FIRST_SUPERUSER_PASSWORD` setup in the .env file
 
 ![login page](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/login.png)

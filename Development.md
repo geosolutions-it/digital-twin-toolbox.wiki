@@ -67,20 +67,32 @@ That variable will be used by the Docker Compose files.
 After that, you can restart your stack with:
 
 ```bash
-docker compose up -d
+./scripts/compose.sh --workers vector,point-cloud -- up -d
 ```
 
 and check all the corresponding available URLs in the section at the end.
 
 ## Docker Compose files and env vars
 
-There is a main `docker-compose.yml` file with all the configurations that apply to the whole stack, it is used automatically by `docker compose`.
+The stack is split across several Docker Compose files that are combined together by the `scripts/compose.sh` helper (see [Setup and usage](Setup-and-usage)):
 
-And there's also a `docker-compose.override.yml` with overrides for development, for example to mount the source code as a volume. It is used automatically by `docker compose` to apply overrides on top of `docker-compose.yml`.
+* `docker-compose.yml` the main file with all the configurations that apply to the whole stack.
+* `docker-compose.override.yml` overrides for local development, for example exposed ports and local-only helper containers (mailcatcher, Dozzle). It is applied automatically unless you pass `--prod`.
+* `docker-compose.dev.yml` added with `--dev`, mounts the source and enables hot reload for the backend and the selected workers, and builds the backend with its dev dependencies. The workers it overrides must match the ones passed via `--workers`.
+* `docker-compose.worker.vector.yml` / `docker-compose.worker.point-cloud.yml` added with `--workers`, start the background workers that perform the conversions.
+* `docker-compose.build.yml` build-only settings, used by the test/build scripts.
 
-These Docker Compose files use the `.env` file containing configurations to be injected as environment variables in the containers.
+These Docker Compose files use the `.env` file containing configurations to be injected as environment variables in the containers. A template is provided in `.env.copy`; copy it to `.env` and adjust the values.
 
 They also use some additional configurations taken from environment variables set in the scripts before calling the `docker compose` command.
+
+For local development with hot reload you can start the stack with:
+
+```bash
+./scripts/compose.sh --dev --workers vector,point-cloud,mesh -- up --build
+```
+
+The first run (or after changing dependencies) needs `--build` so the backend and worker images include the dev dependencies, in particular the `watchfiles` watcher used for reload. On hosts where file changes are not detected across the mounted volume (Docker Desktop on macOS/Windows, or a repo under `/mnt/c` in WSL2) set `WATCHFILES_FORCE_POLLING=true` in your `.env`.
 
 ## The .env file
 
@@ -152,9 +164,14 @@ Automatic Interactive Docs (Swagger UI): http://localhost/docs
 
 Automatic Alternative Docs (ReDoc): http://localhost/redoc
 
-Adminer: http://localhost:8080
-
 Traefik UI: http://localhost:8090
+
+Dozzle (container log viewer): http://localhost:9999
+
+MailCatcher (caught development emails): http://localhost:1080
+
+> [!NOTE]
+> If you cannot reach Dozzle at http://localhost:9999 (e.g. some native-docker WSL setups) set `DOZZLE_BIND_HOST=0.0.0.0` in your `.env`.
 
 ### Development in localhost with a custom domain URLs
 
@@ -167,7 +184,5 @@ Backend: http://localhost.dtt-project.com/api/
 Automatic Interactive Docs (Swagger UI): http://localhost.dtt-project.com/docs
 
 Automatic Alternative Docs (ReDoc): http://localhost.dtt-project.com/redoc
-
-Adminer: http://localhost.dtt-project.com:8080
 
 Traefik UI: http://localhost.dtt-project.com:8090

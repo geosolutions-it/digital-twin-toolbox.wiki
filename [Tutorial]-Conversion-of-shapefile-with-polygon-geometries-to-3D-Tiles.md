@@ -24,13 +24,13 @@ A new pipeline is available in the table, click on the title to enter the edit p
 
 ![Edit the pipeline](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-edit-pipeline.png)
 
-Update the geometry by creating a volume based on properties, change the `Upper limit height` using the expression dropdown to create a volume generating the following expression: `(func($minZ) + (var(max_z) - var(min_z)))`; Where `$minZ` is the average minimum z of the feature geometry (computed) and `max_z`/`max_z` are properties of the features.
+Update the geometry by creating a volume based on properties, change the `Upper limit height` using the expression dropdown to create a volume generating the following expression: `(func($minZ) + (var(max_z) - var(min_z)))`; Where `$minZ` is the average minimum z of the feature geometry (computed) and `max_z`/`min_z` are properties of the features.
 
 ![Change polygons geometry using an expression](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-expression-pipeline.png)
 
 Generate 3D Tiles by clicking on the `Run` button. (The generated tileset can be downloaded from the user interface with the download icon near the `SUCCESS` status tag.)
 
-Tip: minimum and maximum geometric error could be adjusted to define the visibility range of the tileset on the map.
+Tip: the `Maximum geometric error` and `Geometric error factor` could be adjusted to define the visibility range of the tileset on the map.
 
 ![Initialize tiling process from user interface](https://github.com/geosolutions-it/digital-twin-toolbox/wiki/images/tutorial/polygon-create-3dtiles.png)
 

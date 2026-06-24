@@ -5,11 +5,13 @@
 
 ## Local Development
 
-* Start the stack with Docker Compose:
+* Start the stack with the `compose.sh` helper (see [Setup and usage](Setup-and-usage)):
 
 ```bash
-docker compose up -d
+./scripts/compose.sh --workers vector,point-cloud -- up -d
 ```
+
+The stack also starts a `redis` service (used as the Celery broker/result backend) and the selected background workers, which perform the asset conversions.
 
 * Now you can open your browser and interact with these URLs:
 
@@ -19,9 +21,9 @@ Backend, JSON based web API based on OpenAPI: http://localhost/api/
 
 Automatic interactive documentation with Swagger UI (from the OpenAPI backend): http://localhost/docs
 
-Adminer, database web administration: http://localhost:8080
-
 Traefik UI, to see how the routes are being handled by the proxy: http://localhost:8090
+
+Dozzle, container log viewer: http://localhost:9999
 
 **Note**: The first time you start your stack, it might take a minute for it to be ready. While the backend waits for the database to be ready and configures everything. You can check the logs to monitor it.
 
@@ -73,23 +75,19 @@ During development, you can change Docker Compose settings that will only affect
 
 The changes to that file only affect the local development environment, not the production environment. So, you can add "temporary" changes that help the development workflow.
 
-For example, the directory with the backend code is mounted as a Docker "host volume", mapping the code you change live to the directory inside the container. That allows you to test your changes right away, without having to build the Docker image again. It should only be done during development, for production, you should build the Docker image with a recent version of the backend code. But during development, it allows you to iterate very fast.
+Live reload during development is provided by the `docker-compose.dev.yml` file, enabled with the `--dev` flag of `scripts/compose.sh`. It mounts the source as a Docker "host volume" and runs both the backend and the selected workers under a file watcher, so the processes restart whenever you change the code - no image rebuild per change. It also builds the backend with its dev dependencies. This is only for development; for production you build the images with a recent version of the code.
 
-There is also a command override that runs `/start-reload.sh` (included in the base image) instead of the default `/start.sh` (also included in the base image). It starts a single server process (instead of multiple, as would be for production) and reloads the process whenever the code changes. Have in mind that if you have a syntax error and save the Python file, it will break and exit, and the container will stop. After that, you can restart the container by fixing the error and running again:
-
-```console
-$ docker compose up -d
-```
-
-There is also a commented out `command` override, you can uncomment it and comment the default one. It makes the backend container run a process that does "nothing", but keeps the container alive. That allows you to get inside your running container and execute commands inside, for example a Python interpreter to test installed dependencies, or start the development server that reloads when it detects changes.
-
-To get inside the container with a `bash` session you can start the stack with:
+To start the stack with live reload run:
 
 ```console
-$ docker compose up -d
+$ ./scripts/compose.sh --dev --workers vector,point-cloud -- up --build
 ```
 
-and then `exec` inside the running container:
+The first run (or after changing dependencies) needs `--build` so the images include the dev dependencies, in particular the `watchfiles` watcher. On hosts where file changes are not detected across the mounted volume (Docker Desktop on macOS/Windows, or a repo under `/mnt/c` in WSL2) set `WATCHFILES_FORCE_POLLING=true` in your `.env`.
+
+The backend runs `/start-reload.sh` (a single auto-reloading server process instead of the multiple production ones). If you save a file with a syntax error the process exits; fix it and the watcher restarts it automatically.
+
+To get inside the running container with a `bash` session you can then `exec` inside it:
 
 ```console
 $ docker compose exec backend bash
@@ -103,24 +101,6 @@ root@7f2607af31c3:/app#
 
 that means that you are in a `bash` session inside your container, as a `root` user, under the `/app` directory, this directory has another directory called "app" inside, that's where your code lives inside the container: `/app/app`.
 
-There you can use the script `/start-reload.sh` to run the debug live reloading server. You can run that script from inside the container with:
-
-```console
-$ bash /start-reload.sh
-```
-
-It will look like:
-
-```console
-root@7f2607af31c3:/app# bash /start-reload.sh
-```
-
-and then hit enter. That runs the live reloading server that auto reloads when it detects code changes.
-
-Nevertheless, if it doesn't detect a change but a syntax error, it will just stop with an error. But as the container is still alive and you are in a Bash session, you can quickly restart it after fixing the error, running the same command ("up arrow" and "Enter").
-
-This previous detail is what makes it useful to have the container alive doing nothing and then, in a Bash session, make it run the live reload server.
-
 ### Backend tests
 
 To test the backend run:
@@ -129,17 +109,25 @@ To test the backend run:
 $ bash ./scripts/test.sh
 ```
 
+To build the backend image with the dev dependencies, bring up a clean stack and run the tests against it locally, use:
+
+```console
+$ bash ./scripts/test-local.sh
+```
+
 The tests run with Pytest, modify and add tests to `./backend/app/tests/`.
 
 If you use GitHub Actions the tests will run automatically.
 
 #### Test running stack
 
-If your stack is already up and you just want to run the tests, you can use:
+If your stack is already up **and was built with the dev dependencies** (i.e. started with `--dev`), you can run the tests against it with:
 
 ```bash
 docker compose exec backend bash /app/tests-start.sh
 ```
+
+A plain stack (without `--dev`) is built without the dev dependencies, so `pytest` is not available in the backend container - use `scripts/test-local.sh` instead, which builds a test image for you.
 
 That `/app/tests-start.sh` script just calls `pytest` after making sure that the rest of the stack is running. If you need to pass extra arguments to `pytest`, you can pass them to that command and they will be forwarded.
 
